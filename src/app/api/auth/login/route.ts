@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { db } from '@/lib/db';
-import { createSessionCookie } from '@/lib/auth';
+import { createSessionCookie, getHardcodedUserByEmail } from '@/lib/auth';
 
 export async function POST(request: NextRequest) {
   try {
@@ -10,18 +9,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Email and password are required' }, { status: 400 });
     }
     
-    const user = await db.user.findUnique({
-      where: { email },
-      select: { id: true, email: true, name: true, role: true, department: true, managerId: true, isActive: true, password: true }
-    });
+    // Hardcoded user lookup - no database required
+    const user = getHardcodedUserByEmail(email);
     
-    if (!user || !user.isActive) {
+    if (!user) {
       return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
     }
     
-    // Simple password check for demo (password stored as "hashed:password123")
-    const expectedPassword = `hashed:${password}`;
-    if (user.password !== expectedPassword) {
+    // Direct password check against hardcoded password
+    if (user.password !== password) {
       return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
     }
     

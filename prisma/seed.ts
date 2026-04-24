@@ -16,99 +16,84 @@ async function main() {
   // ─── USERS ────────────────────────────────────────────────────────
   console.log('👤 Creating users...')
 
-  // 1. Finance
-  const financeUser = await db.user.create({
-    data: {
-      email: 'finance@company.com',
-      name: 'Priya Sharma',
-      password: 'hashed:password123',
-      role: 'FINANCE',
-      department: 'Finance',
-    },
-  })
+  // IDs must match the hardcoded auth system in src/lib/auth.ts
+  // Create in dependency order (managers before subordinates)
 
-  // 2. Senior Manager
+  // 1. Senior Manager - Rajesh Kumar (no manager)
   const srManagerUser = await db.user.create({
     data: {
+      id: 'user-3',
       email: 'srmanager@company.com',
       name: 'Rajesh Kumar',
-      password: 'hashed:password123',
+      password: 'password123',
       role: 'SENIOR_MANAGER',
       department: 'Operations',
     },
   })
 
-  // 3. Manager (Engineering) - reports to Sr Manager
+  // 2. Manager - Anita Desai (manager: user-3)
   const managerUser = await db.user.create({
     data: {
+      id: 'user-2',
       email: 'manager@company.com',
       name: 'Anita Desai',
-      password: 'hashed:password123',
+      password: 'password123',
       role: 'MANAGER',
       department: 'Engineering',
-      managerId: srManagerUser.id,
+      managerId: 'user-3',
     },
   })
 
-  // 4. Manager 2 (Marketing) - reports to Sr Manager
-  const manager2User = await db.user.create({
-    data: {
-      email: 'manager2@company.com',
-      name: 'Deepak Mehta',
-      password: 'hashed:password123',
-      role: 'MANAGER',
-      department: 'Marketing',
-      managerId: srManagerUser.id,
-    },
-  })
-
-  // 5. Employee 1 - reports to Manager (Engineering)
+  // 3. Employee - Ravi Patel (manager: user-2)
   const employeeUser = await db.user.create({
     data: {
+      id: 'user-1',
       email: 'employee@company.com',
       name: 'Ravi Patel',
-      password: 'hashed:password123',
+      password: 'password123',
       role: 'EMPLOYEE',
       department: 'Engineering',
-      managerId: managerUser.id,
+      managerId: 'user-2',
     },
   })
 
-  // 6. Employee 2 - reports to Manager (Engineering)
-  const employee2User = await db.user.create({
+  // 4. Finance - Priya Sharma
+  const financeUser = await db.user.create({
     data: {
-      email: 'employee2@company.com',
-      name: 'Meera Singh',
-      password: 'hashed:password123',
-      role: 'EMPLOYEE',
-      department: 'Engineering',
-      managerId: managerUser.id,
+      id: 'user-4',
+      email: 'finance@company.com',
+      name: 'Priya Sharma',
+      password: 'password123',
+      role: 'FINANCE',
+      department: 'Finance',
     },
   })
 
-  // 7. IT Head
+  // 5. IT Head - Vikram Rao
   const itHeadUser = await db.user.create({
     data: {
+      id: 'user-5',
       email: 'ithead@company.com',
       name: 'Vikram Rao',
-      password: 'hashed:password123',
+      password: 'password123',
       role: 'IT_HEAD',
       department: 'IT',
     },
   })
 
-  // 8. HR
+  // 6. HR - Sunita Joshi
   const hrUser = await db.user.create({
     data: {
+      id: 'user-6',
       email: 'hr@company.com',
       name: 'Sunita Joshi',
-      password: 'hashed:password123',
+      password: 'password123',
       role: 'HR',
-      department: 'Human Resources',
+      department: 'HR',
     },
   })
 
-  console.log(`  ✅ Created 8 users`)
+  console.log(`  ✅ Created 6 users`)
 
   // ─── EXPENSE CATEGORIES ───────────────────────────────────────────
   console.log('📂 Creating expense categories...')
